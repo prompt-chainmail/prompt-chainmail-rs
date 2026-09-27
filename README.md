@@ -10,7 +10,7 @@
 
 Security middleware that shields AI applications from prompt injection, jailbreaking, role confusion, tool hijacking attempts and obfuscated attacks through composable defense layers.
 
-Also available in TypeScript ([`prompt-chainmail-ts`](https://github.com/prompt-chainmail/prompt-chainmail-ts)) and Python ([`prompt-chainmail-py`](https://github.com/prompt-chainmail/prompt-chainmail-py)).
+Also available in TypeScript ([`prompt-chainmail-ts`](https://github.com/prompt-chainmail/prompt-chainmail-ts)), Python ([`prompt-chainmail-py`](https://github.com/prompt-chainmail/prompt-chainmail-py)), and models ([`prompt-chainmail-models`](https://github.com/prompt-chainmail/prompt-chainmail-models)).
 
 [![CI/CD Pipeline](https://github.com/prompt-chainmail/prompt-chainmail-rs/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/prompt-chainmail/prompt-chainmail-rs/actions/workflows/ci.yml)
 [![License: BUSL-1.1](https://img.shields.io/badge/license-BUSL--1.1-blue.svg)](LICENSE.md)
