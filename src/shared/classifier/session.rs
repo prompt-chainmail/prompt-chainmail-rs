@@ -4,6 +4,7 @@ use std::fs;
 use std::path::{Path, PathBuf};
 use std::sync::{Mutex, OnceLock};
 
+use ort::environment::Environment;
 use ort::session::Session;
 
 use super::checksum::sha256_hex;
@@ -199,8 +200,26 @@ static CACHED_SESSION: OnceLock<Result<ClassifierSessionHandle, ClassifierError>
 #[cfg(feature = "parallel")]
 static CACHED_POOL: OnceLock<Result<ClassifierSessionPool, ClassifierError>> = OnceLock::new();
 
+fn ort_environment() -> Result<&'static Environment, ClassifierError> {
+    static ENV: OnceLock<Result<Environment, String>> = OnceLock::new();
+    ENV.get_or_init(|| {
+        ort::init()
+            .with_name("prompt-chainmail")
+            .with_telemetry(false)
+            .build()
+            .map_err(|err| err.to_string())
+    })
+    .as_ref()
+    .map_err(|err| {
+        ClassifierError::new(
+            "session_create_failed",
+            format!("Failed to create ONNX Runtime environment: {err}"),
+        )
+    })
+}
+
 fn create_ort_session(model_bytes: &[u8]) -> Result<Session, ClassifierError> {
-    Session::builder()
+    Session::builder(ort_environment()?)
         .map_err(|e| {
             ClassifierError::new(
                 "session_create_failed",
