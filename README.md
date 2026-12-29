@@ -30,7 +30,7 @@ The public API is **synchronous** (no Tokio). Method names use idiomatic Rust `s
 - **Monitoring Integration** — Telemetry rivet with a console provider and a `TelemetryProvider` trait for custom backends
 - **Parallel by default** — Concurrent chunk pipelines and ORT session pool on large inputs (`parallel` feature; disable with `default-features = false`)
 
-> The bundled ONNX classifier (pin `2026.11.30` from [`prompt-chainmail-models`](https://github.com/prompt-chainmail/prompt-chainmail-models); `release_quality: true`) is a 12-head model: macro_f1 ≈ 0.903, macro_recall ≈ 0.921, attack F1 ≈ 0.980, benign false-positive rate ≈ 0.46%. Language recall is at or above 0.80, including Ukrainian.
+> The bundled ONNX classifier (pin `2026.12.30` from [`prompt-chainmail-models`](https://github.com/prompt-chainmail/prompt-chainmail-models); `release_quality: true`) is a 12-head model: macro_f1 ≈ 0.860, macro_recall ≈ 0.911, attack F1 ≈ 0.961, benign false-positive rate ≈ 0.32%. Language recall is at or above 0.80, including Ukrainian.
 
 ## Quick Start
 
