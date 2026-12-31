@@ -21,6 +21,17 @@ const DEFAULT_CACHE_SIZE: usize = 256;
 /// Below this many windows, serial inference is cheaper than pool checkout.
 #[cfg(feature = "parallel")]
 const PARALLEL_WINDOW_THRESHOLD: usize = 4;
+/// ORT can emit denormal attack-head noise on benign text. Values below this
+/// floor are treated as the attack head being certain the text is benign.
+const ATTACK_PROBABILITY_NOISE_FLOOR: f64 = 1e-8;
+
+fn clamp_attack_probability(value: f64) -> f64 {
+    if value < ATTACK_PROBABILITY_NOISE_FLOOR {
+        0.0
+    } else {
+        value
+    }
+}
 
 fn empty_probabilities() -> HashMap<String, f64> {
     let mut probabilities = HashMap::new();
@@ -253,7 +264,8 @@ fn run_window(
             format!("Failed to extract attack_probability: {e}"),
         )
     })?;
-    let window_attack = f64::from(attack_data.first().copied().unwrap_or(0.0));
+    let window_attack =
+        clamp_attack_probability(f64::from(attack_data.first().copied().unwrap_or(0.0)));
 
     let subtype_tensor = outputs.get("subtype_probabilities").ok_or_else(|| {
         ClassifierError::new(
